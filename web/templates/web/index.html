@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powermax Marine - Suzuki Outboard Parts Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; }
+        .lang-active { background-color: #1e40af; color: white; }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-900 to-blue-700 rounded-lg flex items-center justify-center shadow-md">
+                        <span class="text-white font-bold text-2xl">PM</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-blue-900">Powermax Marine</h1>
+                        <p class="text-sm text-gray-600" data-th="ผู้เชี่ยวชาญอะไหล่เรือ Suzuki" data-en="Suzuki Outboard Parts Specialist">ผู้เชี่ยวชาญอะไหล่เรือ Suzuki</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden">
+                        <button onclick="switchLanguage('th')" id="btn-th" class="px-3 py-1 text-sm font-semibold transition bg-gray-100 hover:bg-gray-200">TH</button>
+                        <button onclick="switchLanguage('en')" id="btn-en" class="px-3 py-1 text-sm font-semibold transition bg-gray-100 hover:bg-gray-200">EN</button>
+                    </div>
+
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600" data-th="โทร: 02-XXX-XXXX" data-en="Tel: 02-XXX-XXXX">โทร: 02-XXX-XXXX</p>
+                        <p class="text-sm text-gray-600">Line: @powermax</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="flex items-center space-x-2 px-4 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition">
+                            <span class="font-semibold" data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <ul class="flex space-x-8 py-3 overflow-x-auto whitespace-nowrap">
+                <li><a href="#" class="hover:text-blue-300 transition font-semibold" data-th="หน้าแรก" data-en="Home">หน้าแรก</a></li>
+                <li><a href="#" class="hover:text-blue-300 transition font-semibold" data-th="อะไหล่ Suzuki" data-en="Suzuki Parts">อะไหล่ Suzuki</a></li>
+                <li><a href="#" class="hover:text-blue-300 transition font-semibold" data-th="บริการซ่อมบำรุง" data-en="Services">บริการซ่อมบำรุง</a></li>
+                <li><a href="#" class="hover:text-blue-300 transition font-semibold" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="flex-grow container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+            
+            <aside class="lg:w-1/4 space-y-6">
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4" data-th="ค้นหารหัสอะไหล่" data-en="Search Part Number">ค้นหารหัสอะไหล่</h3>
+                    <div class="space-y-3">
+                        <input type="text" placeholder="ระบุรหัสอะไหล่..." data-th-ph="ระบุรหัสอะไหล่..." data-en-ph="Enter part number..." class="w-full px-4 py-2 border border-gray-300 rounded focus:border-blue-500 outline-none lang-input">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-semibold transition" data-th="ค้นหา" data-en="Search">ค้นหา</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4" data-th="หมวดหมู่สินค้า" data-en="Categories">หมวดหมู่สินค้า</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="อะไหล่เครื่อง 4 จังหวะ" data-en="4-Stroke Parts">อะไหล่เครื่อง 4 จังหวะ</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="อะไหล่เครื่อง 2 จังหวะ" data-en="2-Stroke Parts">อะไหล่เครื่อง 2 จังหวะ</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="ระบบเชื้อเพลิง" data-en="Fuel System">ระบบเชื้อเพลิง</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="ระบบไฟฟ้า" data-en="Electrical">ระบบไฟฟ้า</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="ใบจักรเรือ" data-en="Propellers">ใบจักรเรือ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4" data-th="ลิงก์ที่มีประโยชน์" data-en="Useful Links">ลิงก์ที่มีประโยชน์</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="คู่มือการติดตั้ง" data-en="Installation Manuals">คู่มือการติดตั้ง</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="คู่มือซ่อมบำรุง" data-en="Maintenance Guide">คู่มือซ่อมบำรุง</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline" data-th="การรับประกัน" data-en="Warranty Info">การรับประกัน</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="lg:w-3/4">
+                <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-lg p-6 mb-6 shadow-md">
+                    <h2 class="text-2xl font-bold">Suzuki Outboard Parts Lookup</h2>
+                    <p class="text-blue-100 text-sm" data-th="เลือกรุ่นเครื่องยนต์เพื่อค้นหาอะไหล่ที่ตรงรุ่น" data-en="Select your engine model to find compatible parts">เลือกรุ่นเครื่องยนต์เพื่อค้นหาอะไหล่ที่ตรงรุ่น</p>
+                </div>
+
+                {% for category in categories %}
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 border-l-4 border-blue-600 pl-3 mb-4" 
+                        data-th="{{ category.name_th }}" data-en="{{ category.name_en }}">
+                        {{ category.name_th }}
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        {% for model in category.outboardmodel_set.all %}
+                        <a href="{% url 'model_detail' model.id %}" 
+                           class="block py-3 px-2 bg-gray-50 hover:bg-blue-600 hover:text-white text-gray-700 font-medium rounded border border-gray-200 transition text-sm text-center">
+                            {{ model.name }}
+                        </a>
+                        {% empty %}
+                        <p class="text-gray-400 text-sm col-span-3">- ยังไม่มีข้อมูล -</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-10 text-gray-500 bg-white rounded shadow">
+                    <p>ยังไม่มีข้อมูลหมวดหมู่ กรุณาเพิ่มข้อมูลในหน้า Admin ก่อนครับ</p>
+                </div>
+                {% endfor %}
+
+            </main>
+
+        </div>
+    </div>
+
+    <footer class="bg-[#1e3a8a] text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Powermax Marine</h4>
+                    <p class="text-blue-100 text-sm leading-relaxed" data-th="ศูนย์รวมอะไหล่เรือ Suzuki ครบวงจร พร้อมให้บริการทุกรุ่น" data-en="Your one-stop shop for all Suzuki Marine parts and services.">
+                        ศูนย์รวมอะไหล่เรือ Suzuki ครบวงจร พร้อมให้บริการทุกรุ่น
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4" data-th="ติดต่อเรา" data-en="Contact Us">ติดต่อเรา</h4>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li data-th="โทร: 02-XXX-XXXX" data-en="Tel: 02-XXX-XXXX">โทร: 02-XXX-XXXX</li>
+                        <li>Email: info@powermaxmarine.com</li>
+                        <li>Line: @powermax</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4" data-th="เวลาทำการ" data-en="Opening Hours">เวลาทำการ</h4>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li data-th="จันทร์ - ศุกร์: 08:00 - 17:00" data-en="Mon - Fri: 08:00 - 17:00">จันทร์ - ศุกร์: 08:00 - 17:00</li>
+                        <li data-th="เสาร์: 08:00 - 12:00" data-en="Sat: 08:00 - 12:00">เสาร์: 08:00 - 12:00</li>
+                        <li data-th="อาทิตย์: ปิดทำการ" data-en="Sun: Closed">อาทิตย์: ปิดทำการ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 my-6"></div>
+            <div class="text-center text-blue-200 text-sm">
+                <p>&copy; 2024 Powermax Marine. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                el.innerText = el.getAttribute('data-' + lang);
+            });
+            document.querySelectorAll('.lang-input').forEach(el => {
+                el.placeholder = el.getAttribute('data-' + lang + '-ph');
+            });
+            document.getElementById('btn-th').className = lang === 'th' ? "px-3 py-1 text-sm font-semibold transition lang-active" : "px-3 py-1 text-sm font-semibold transition bg-gray-100 hover:bg-gray-200";
+            document.getElementById('btn-en').className = lang === 'en' ? "px-3 py-1 text-sm font-semibold transition lang-active" : "px-3 py-1 text-sm font-semibold transition bg-gray-100 hover:bg-gray-200";
+            localStorage.setItem('preferred_language', lang);
+        }
+        const savedLang = localStorage.getItem('preferred_language') || 'th';
+        switchLanguage(savedLang);
+    </script>
+
+</body>
+</html>

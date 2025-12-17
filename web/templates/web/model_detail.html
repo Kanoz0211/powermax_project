@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ model.name }} - Serial Numbers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <header class="bg-blue-900 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Powermax Marine</h1>
+            <a href="/" class="bg-blue-700 hover:bg-blue-600 px-4 py-2 rounded text-sm transition">กลับหน้าหลัก</a>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 flex-grow">
+        
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6 border-t-4 border-blue-600">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Suzuki {{ model.name }} Model Serial Numbers</h2>
+            <p class="text-gray-600 text-sm">เลือกปีและรหัสรุ่นจากตารางด้านล่าง</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-sm font-semibold uppercase">Select</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold uppercase">Model Year</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold uppercase">Serial Range</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold uppercase">Model Designation</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for sub in submodels %}
+                    <tr class="hover:bg-blue-50 transition">
+                        <td class="px-6 py-4">
+                           <a href="{% url 'part_listings' sub.id %}" class="border border-gray-400 text-gray-700 px-3 py-1 rounded hover:bg-gray-800 hover:text-white transition text-sm">
+    Details
+</a>
+                        </td>
+                        <td class="px-6 py-4 font-medium">{{ sub.year }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ sub.serial_range }}</td>
+                        <td class="px-6 py-4 text-blue-800 font-bold">{{ sub.designation }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="px-6 py-10 text-center text-gray-500">ไม่มีข้อมูลรุ่นย่อย</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

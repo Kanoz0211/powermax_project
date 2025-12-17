@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ group.name_en }} - Parts Diagram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap'); 
+        body{font-family:'Sarabun',sans-serif;}
+        .grab-cursor { cursor: grab; }
+        .grab-cursor:active { cursor: grabbing; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="bg-blue-900 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Powermax Marine</h1>
+            
+            <div class="flex items-center space-x-4">
+                <div class="flex border border-blue-400 rounded overflow-hidden">
+                    <button onclick="switchLanguage('th')" id="btn-th" class="px-2 py-1 text-xs font-bold bg-blue-800 hover:bg-blue-700 transition">TH</button>
+                    <button onclick="switchLanguage('en')" id="btn-en" class="px-2 py-1 text-xs font-bold bg-blue-800 hover:bg-blue-700 transition">EN</button>
+                </div>
+
+                <a href="{% url 'cart_detail' %}" class="flex items-center space-x-1 bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-3 py-1.5 rounded font-bold transition text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span data-th="ตะกร้า" data-en="Cart">ตะกร้า</span>
+                </a>
+                <a href="{% url 'part_listings' group.sub_model.id %}" class="bg-blue-700 hover:bg-blue-600 px-3 py-1.5 rounded text-sm transition" data-th="ย้อนกลับ" data-en="Back">ย้อนกลับ</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-6 flex-grow">
+        <div class="bg-white p-4 rounded shadow-sm mb-6 border-l-4 border-blue-600">
+            <h2 class="text-2xl font-bold text-gray-800"
+                data-th="{{ group.name_th }} Diagram"
+                data-en="{{ group.name_en }} Diagram">
+                {{ group.name_th }} Diagram
+            </h2>
+            <p class="text-sm text-gray-600">Model: {{ group.sub_model.designation }} ({{ group.sub_model.year }})</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6">
+            
+            <div class="lg:w-1/2 bg-white rounded shadow-md h-fit sticky top-24 border border-gray-300">
+                <div class="absolute top-2 right-2 z-10 flex space-x-1 bg-white p-1 rounded shadow border border-gray-200">
+                    <button id="zoom-in" class="p-2 bg-gray-100 hover:bg-blue-100 rounded"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg></button>
+                    <button id="zoom-out" class="p-2 bg-gray-100 hover:bg-blue-100 rounded"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                    <button id="reset" class="p-2 bg-gray-100 hover:bg-blue-100 rounded"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg></button>
+                </div>
+                <div class="relative overflow-hidden w-full h-[600px] bg-white flex items-center justify-center" id="scene-container">
+                    {% if group.image %}
+                        <div id="panzoom-element" class="flex items-center justify-center">
+                             <img src="{{ group.image.url }}" alt="Diagram" class="w-auto h-auto grab-cursor shadow-sm">
+                        </div>
+                    {% else %}
+                        <div class="flex flex-col items-center text-gray-400"><span class="text-lg">No Diagram Image</span></div>
+                    {% endif %}
+                </div>
+                <div class="bg-gray-50 px-4 py-2 border-t text-xs text-gray-500 text-center" data-th="ใช้เมาส์ลากเพื่อเลื่อนรูป • หมุนลูกกลิ้งเพื่อซูม" data-en="Drag to pan • Scroll to zoom">ใช้เมาส์ลากเพื่อเลื่อนรูป • หมุนลูกกลิ้งเพื่อซูม</div>
+            </div>
+
+            <div class="lg:w-1/2 bg-white rounded shadow-md overflow-hidden h-fit">
+                <form action="{% url 'add_to_cart' %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="bg-gray-800 text-white px-4 py-3 font-semibold flex justify-between items-center sticky top-0 z-20">
+                        <span data-th="รายการอะไหล่" data-en="Parts List">รายการอะไหล่</span>
+                        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-4 py-1.5 rounded text-sm font-bold shadow transition flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            <span data-th="สั่งซื้อที่เลือก" data-en="Add Selected">สั่งซื้อที่เลือก</span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-100 text-gray-700 uppercase border-b">
+                                <tr>
+                                    <th class="px-2 py-3 text-center w-10"><input type="checkbox" onclick="toggleAll(this)" class="cursor-pointer w-4 h-4"></th>
+                                    <th class="px-2 py-3 text-center w-12">#</th>
+                                    <th class="px-4 py-3" data-th="รายละเอียด" data-en="Description">รายละเอียด</th>
+                                    <th class="px-2 py-3 text-right" data-th="ราคา" data-en="Price">ราคา</th>
+                                    <th class="px-2 py-3 text-center w-16" data-th="จำนวน" data-en="Qty">จำนวน</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                {% for item in items %}
+                                <tr class="hover:bg-blue-50 transition">
+                                    <td class="px-2 py-3 text-center bg-gray-50 border-r">
+                                        <input type="checkbox" name="selected_items" value="{{ item.id }}" class="cursor-pointer w-5 h-5 item-checkbox">
+                                    </td>
+                                    <td class="px-2 py-3 text-center font-bold text-gray-600 bg-gray-50 border-r">{{ item.ref_no }}</td>
+                                    <td class="px-4 py-3">
+                                        <div class="font-bold text-blue-800 text-base" 
+                                             data-th="{{ item.description_th }}" 
+                                             data-en="{{ item.description_en }}">
+                                             {{ item.description_th }}
+                                        </div>
+                                        <div class="text-gray-500 text-xs mt-1">PN: <span class="font-mono text-gray-700">{{ item.part_number }}</span></div>
+                                    </td>
+                                    <td class="px-2 py-3 text-right font-medium text-gray-700">฿{{ item.price }}</td>
+                                    <td class="px-2 py-3 text-center">
+                                        <input type="number" name="qty_{{ item.id }}" min="1" value="{{ item.qty_required }}" 
+                                               class="w-14 text-center border border-gray-300 rounded focus:border-blue-500 outline-none p-1 font-bold text-gray-800 bg-white shadow-sm"
+                                               onchange="document.querySelector('input[value=\'{{ item.id }}\']').checked = true;">
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="5" class="px-4 py-12 text-center text-gray-500">- ยังไม่มีข้อมูล -</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                const text = el.getAttribute('data-' + lang);
+                if (text && text !== '-' && text !== 'None') el.innerText = text;
+            });
+
+            document.getElementById('btn-th').className = lang === 'th' ? "px-2 py-1 text-xs font-bold bg-white text-blue-900 border border-blue-900 transition" : "px-2 py-1 text-xs font-bold bg-blue-800 text-blue-200 hover:bg-blue-700 transition";
+            document.getElementById('btn-en').className = lang === 'en' ? "px-2 py-1 text-xs font-bold bg-white text-blue-900 border border-blue-900 transition" : "px-2 py-1 text-xs font-bold bg-blue-800 text-blue-200 hover:bg-blue-700 transition";
+
+            localStorage.setItem('preferred_language', lang);
+        }
+        const savedLang = localStorage.getItem('preferred_language') || 'th';
+        switchLanguage(savedLang);
+
+        // Zoom Script
+        const elem = document.getElementById('panzoom-element');
+        if (elem) {
+            const panzoom = Panzoom(elem, { maxScale: 5, minScale: 1, startScale: 1, contain: 'outside', cursor: 'move' });
+            document.getElementById('zoom-in').addEventListener('click', panzoom.zoomIn);
+            document.getElementById('zoom-out').addEventListener('click', panzoom.zoomOut);
+            document.getElementById('reset').addEventListener('click', panzoom.reset);
+            elem.parentElement.addEventListener('wheel', panzoom.zoomWithWheel);
+        }
+
+        // Toggle All
+        function toggleAll(source) {
+            document.querySelectorAll('.item-checkbox').forEach(cb => cb.checked = source.checked);
+        }
+    </script>
+</body>
+</html>
